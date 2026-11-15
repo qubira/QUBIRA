@@ -51,7 +51,7 @@ function qubiraUtm() {
       utm_campaign: params.get('utm_campaign') || undefined,
     };
     if (fresh.utm_source || fresh.utm_medium || fresh.utm_campaign) {
-      sessionStorage.setItem('qubira_utm', JSON.stringify(fresh));
+      if (!qubiraAnonimo()) sessionStorage.setItem('qubira_utm', JSON.stringify(fresh));
       return fresh;
     }
     const stored = sessionStorage.getItem('qubira_utm');
@@ -61,7 +61,11 @@ function qubiraUtm() {
 
 /* Sin aceptación del aviso de cookies no se registra nada (ver cookies.js) */
 function qubiraConConsentimiento() {
-  try { return typeof window.qubiraConsentimiento === 'function' ? window.qubiraConsentimiento() : false; } catch (_) { return false; }
+  try { return typeof window.qubiraEleccion === 'function' ? !!window.qubiraEleccion() : false; } catch (_) { return false; }
+}
+// «Solo necesarias»: se cuenta la visita sin identificador, sin UTM guardado y sin IP
+function qubiraAnonimo() {
+  try { return window.qubiraEleccion() === 'necesarias'; } catch (_) { return true; }
 }
 
 function track(event_type, extra = {}) {
@@ -71,7 +75,7 @@ function track(event_type, extra = {}) {
       event_type,
       page: location.pathname,
       referrer: document.referrer || null,
-      session_id: qubiraVisitorId(),
+      session_id: qubiraAnonimo() ? null : qubiraVisitorId(), ...(qubiraAnonimo() ? { anonimo: true } : {}),
       ...qubiraUtm(),
       ...extra,
     };
@@ -96,7 +100,7 @@ function trackBeacon(event_type, extra = {}) {
       event_type,
       page: location.pathname,
       referrer: document.referrer || null,
-      session_id: qubiraVisitorId(),
+      session_id: qubiraAnonimo() ? null : qubiraVisitorId(), ...(qubiraAnonimo() ? { anonimo: true } : {}),
       ...qubiraUtm(),
       ...extra,
     };
