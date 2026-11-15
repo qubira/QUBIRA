@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QUBIRA</title>
+    <meta name="description" content="Diseñamos y desarrollamos sistemas a medida, páginas web, aplicaciones móviles y automatizaciones con IA para empresas de Perú y Latinoamérica." />
+    <link rel="canonical" href="https://qubira.vercel.app/" />
+    <meta name="theme-color" content="#0a0b0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="QUBIRA" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="QUBIRA | Desarrollo de software, apps y automatización" />
+    <meta property="og:description" content="Diseñamos y desarrollamos sistemas a medida, páginas web, aplicaciones móviles y automatizaciones con IA para empresas de Perú y Latinoamérica." />
+    <meta property="og:url" content="https://qubira.vercel.app/" />
+    <meta property="og:image" content="https://qubira.vercel.app/imagen/og-qubira.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QUBIRA | Desarrollo de software, apps y automatización" />
+    <meta name="twitter:description" content="Diseñamos y desarrollamos sistemas a medida, páginas web, aplicaciones móviles y automatizaciones con IA para empresas de Perú y Latinoamérica." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"QUBIRA S.A.C.","url":"https://qubira.vercel.app/","logo":"https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png","email":"qubirasac@gmail.com","telephone":"+51 924 687 363","areaServed":["PE","AR","CL"],"sameAs":["https://www.tiktok.com/@qubirasac"],"address":{"@type":"PostalAddress","addressCountry":"PE"},"description":"Desarrollo de software a medida, páginas web, aplicaciones móviles y automatización con IA."}</script>
+    <meta name="twitter:image" content="https://qubira.vercel.app/imagen/og-qubira.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,8 +29,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles.css?v=20261114b" />
+    <link rel="stylesheet" href="styles.css?v=20261115c" />
     <link rel="stylesheet" href="presencia.css?v=3" />
+    <link rel="stylesheet" href="mejoras.css?v=2" />
     <link
       rel="icon"
       href="https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png"
@@ -100,10 +118,8 @@
 
             <div class="menu-group">
               <span class="menu-line"></span>
-              <a href="#">LINKEDIN</a>
-              <a href="#">GITHUB</a>
-              <a href="#">BEHANCE</a>
-              <a href="#">DRIBBBLE</a>
+              <a href="https://www.tiktok.com/@qubirasac" target="_blank" rel="noopener">TIKTOK</a>
+              <a href="https://wa.me/51924687363" target="_blank" rel="noopener" data-wa="menu">WHATSAPP</a>
             </div>
 
             <div class="menu-group">
@@ -141,6 +157,7 @@
               <a href="https://wa.me/51924687363" target="_blank" rel="noopener noreferrer" class="btn btn--solid magnetic" data-wa="hero"
                 >Comunícate con nosotros</a
               >
+              <button type="button" class="mx-cotizar-btn" data-cotizar>📝 Cotiza tu proyecto</button>
               <!--<a href="#cases" class="btn btn--ghost">Ver casos</a>-->
             </div>
           </div>
@@ -168,6 +185,11 @@
       </section>
 
       <!-- PARTNERS / HERRAMIENTAS -->
+      <!-- CIFRAS REALES (de /api/estadisticas) -->
+      <section class="mx-cifras" aria-label="QUBIRA en cifras">
+        <div class="container"><div class="mx-cifras__grid reveal" id="mx-cifras"></div></div>
+      </section>
+
       <section class="partners section section--light" id="partners">
         <div class="container">
           <div class="section-heading section-heading--center reveal">
@@ -297,6 +319,24 @@
       </section>
 
       <!-- CASES -->
+      <!-- PROCESO DE TRABAJO -->
+      <section class="section" id="proceso">
+        <div class="container">
+          <div class="mx-head reveal">
+            <p class="eyebrow">CÓMO TRABAJAMOS</p>
+            <h2>De la idea al lanzamiento, <span class="mx-grad">sin sorpresas.</span></h2>
+            <p>Un proceso claro, con entregas visibles en cada etapa y tu equipo involucrado de principio a fin.</p>
+          </div>
+          <div class="mx-proceso">
+            <article class="mx-paso reveal"><span class="ico">🔎</span><h3>Descubrimiento</h3><p>Entendemos tu negocio, tus usuarios y el problema real que hay que resolver.</p></article>
+            <article class="mx-paso reveal"><span class="ico">🎨</span><h3>Diseño UX/UI</h3><p>Prototipos navegables para validar la experiencia antes de escribir código.</p></article>
+            <article class="mx-paso reveal"><span class="ico">⚙️</span><h3>Desarrollo</h3><p>Construimos por etapas, con avances que puedes revisar y probar.</p></article>
+            <article class="mx-paso reveal"><span class="ico">🚀</span><h3>Lanzamiento</h3><p>Pruebas, puesta en producción y capacitación para tu equipo.</p></article>
+            <article class="mx-paso reveal"><span class="ico">🤝</span><h3>Soporte y mejora</h3><p>Acompañamiento continuo, mantenimiento y nuevas funciones según crece tu negocio.</p></article>
+          </div>
+        </div>
+      </section>
+
       <section class="cases section section--light" id="cases">
         <div class="container">
           <div class="section-heading reveal">
@@ -322,7 +362,7 @@
                   <span class="case-industry">🛍️ Moda &amp; Retail</span>
                 </div>
                 <div class="case-panel__logo-wrap">
-                  <img src="https://raw.githubusercontent.com/AbrahamJ10/imagenes_the_t/main/logo.jpg" alt="The Twenties"/>
+                  <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/AbrahamJ10/imagenes_the_t/main/logo.jpg" alt="The Twenties"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>3x</strong>
@@ -339,7 +379,7 @@
                   <span class="case-industry">📦 Comercio &amp; Exportaciones</span>
                 </div>
                 <div class="case-panel__logo-wrap">
-                  <img src="https://raw.githubusercontent.com/amexportsp-byte/data_imagen/main/logo1.png" alt="A&M Importaciones"/>
+                  <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/amexportsp-byte/data_imagen/main/logo1.png" alt="A&M Importaciones"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>100%</strong>
@@ -377,7 +417,7 @@
                   <span class="case-industry">📡 Telecomunicaciones</span>
                 </div>
                 <div class="case-panel__logo-wrap" style="background:#f0f4f8">
-                  <img src="imagen/logo_svim.png" alt="SVIM-OSIPTEL"/>
+                  <img loading="lazy" decoding="async" src="imagen/logo_svim.webp" alt="SVIM-OSIPTEL"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>40%</strong>
@@ -411,7 +451,7 @@
                   <span class="case-industry">💳 Fintech &amp; Pagos Digitales</span>
                 </div>
                 <div class="case-panel__logo-wrap" style="background:#f0f4f8">
-                  <img src="imagen/logo_yaplin.png" alt="YapLin"/>
+                  <img loading="lazy" decoding="async" src="imagen/logo_yaplin.webp" alt="YapLin"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>100%</strong>
@@ -428,7 +468,7 @@
                   <span class="case-industry">🥗 Salud &amp; Bienestar</span>
                 </div>
                 <div class="case-panel__logo-wrap" style="background:#f0f4f8">
-                  <img src="imagen/logo_nutrivida.png" alt="NutriVida"/>
+                  <img loading="lazy" decoding="async" src="imagen/logo_nutrivida.webp" alt="NutriVida"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>100%</strong>
@@ -445,7 +485,7 @@
                   <span class="case-industry">🐾 Comunidad &amp; Mascotas</span>
                 </div>
                 <div class="case-panel__logo-wrap" style="background:#f0f4f8">
-                  <img src="imagen/logo_huellas-unidas.png" alt="Huellas Unidas"/>
+                  <img loading="lazy" decoding="async" src="imagen/logo_huellas-unidas.webp" alt="Huellas Unidas"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>3x</strong>
@@ -462,7 +502,7 @@
                   <span class="case-industry">🎮 Videojuegos &amp; Entretenimiento</span>
                 </div>
                 <div class="case-panel__logo-wrap" style="background:#f0f4f8">
-                  <img src="imagen/logo_geovs.png" alt="GeoVS"/>
+                  <img loading="lazy" decoding="async" src="imagen/logo_geovs.webp" alt="GeoVS"/>
                 </div>
                 <div class="case-panel__bottom">
                   <strong>8</strong>
@@ -500,6 +540,17 @@
       </section>
 
       <!-- VIDEOS DE REDES -->
+      <!-- TESTIMONIOS (se ocultan solos mientras no haya testimonios reales) -->
+      <section class="section section--light" id="testimonios">
+        <div class="container">
+          <div class="mx-head reveal">
+            <p class="eyebrow eyebrow--dark">LO QUE DICEN NUESTROS CLIENTES</p>
+            <h2>Confianza que se construye <span class="mx-grad">proyecto a proyecto.</span></h2>
+          </div>
+          <div class="mx-testimonios"></div>
+        </div>
+      </section>
+
       <section class="videos section" id="videos">
         <div class="container">
           <div class="section-heading section-heading--center reveal">
@@ -654,6 +705,24 @@
         </div>
       </section>
 
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="mx-head reveal">
+            <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+            <h2>Lo que suelen <span class="mx-grad">preguntarnos.</span></h2>
+          </div>
+          <div class="mx-faq reveal">
+            <details><summary>¿Cuánto cuesta desarrollar un proyecto?</summary><div class="resp">Depende del alcance: no cuesta lo mismo una página informativa que un sistema con usuarios, pagos e integraciones. Por eso preparamos una propuesta a medida, sin costo. Usa el <a href="#" data-cotizar>cotizador</a> y te enviamos una estimación.</div></details>
+            <details><summary>¿Cuánto tiempo toma?</summary><div class="resp">Lo definimos en la propuesta según las funciones del proyecto. Trabajamos por etapas, así que verás avances desde las primeras semanas y no al final.</div></details>
+            <details><summary>¿Qué necesito para empezar?</summary><div class="resp">Solo una idea clara de lo que quieres lograr. En la etapa de descubrimiento te ayudamos a ordenar los requerimientos, priorizar funciones y definir el alcance.</div></details>
+            <details><summary>¿Dan soporte después de entregar el proyecto?</summary><div class="resp">Sí. Ofrecemos soporte, mantenimiento y mejoras continuas para que tu sistema siga funcionando bien y crezca con tu negocio.</div></details>
+            <details><summary>¿Trabajan con empresas de otros países?</summary><div class="resp">Sí. Trabajamos de forma remota con empresas de Latinoamérica, en husos horarios cercanos y en español. Conoce nuestra <a href="presencia.html">presencia regional</a>.</div></details>
+            <details><summary>¿El sistema o la página será de mi propiedad?</summary><div class="resp">Las condiciones de propiedad, alojamiento y entrega del código se acuerdan en la propuesta y el contrato de cada proyecto, para que tengas total claridad desde el inicio.</div></details>
+          </div>
+        </div>
+      </section>
+
       <!-- PRESENCIA REGIONAL -->
       <section class="presencia section" id="presencia">
         <div class="container">
@@ -684,6 +753,7 @@
             <a href="https://wa.me/51924687363" target="_blank" rel="noopener noreferrer" class="btn btn--outline magnetic" data-wa="cta_final"
               >Comunícate con nosotros</a
             >
+            <button type="button" class="mx-cotizar-btn" data-cotizar style="margin-left:10px">📝 Cotiza tu proyecto</button>
           </div>
         </div>
       </section>
@@ -736,10 +806,8 @@
 
             <div class="footer-col">
               <span class="menu-line"></span>
-              <a href="#">LINKEDIN</a>
-              <a href="#">GITHUB</a>
-              <a href="#">DRIBBBLE</a>
-              <a href="#">X / TWITTER</a>
+              <a href="https://www.tiktok.com/@qubirasac" target="_blank" rel="noopener">TIKTOK</a>
+              <a href="https://wa.me/51924687363" target="_blank" rel="noopener" data-wa="menu">WHATSAPP</a>
             </div>
 
             <div class="footer-col">
@@ -761,7 +829,7 @@
         aria-label="Abrir chatbot"
       >
         <img
-          src="imagen/logo_chatbot_fondo_transparente.png"
+          src="imagen/logo_chatbot_fondo_transparente.webp"
           alt="Chat QUBIRA"
           class="chatbot-float-img"
         />
@@ -789,7 +857,7 @@
       <div class="chatbot-header">
         <div class="chatbot-header-info">
           <img
-            src="imagen/logo_chatbot_fondo_transparente.png"
+            src="imagen/logo_chatbot_fondo_transparente.webp"
             alt="QUBIRA"
             class="chatbot-header-logo"
           />
@@ -836,5 +904,6 @@
 
     <script src="script.js?v=20261115b"></script>
     <script src="presencia.js?v=2"></script>
+    <script src="mejoras.js?v=1"></script>
   </body>
 </html>

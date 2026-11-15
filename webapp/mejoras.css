@@ -1,0 +1,107 @@
+/* ============================================================
+   QUBIRA — Mejoras UX/UI de la página de inicio
+   Cifras reales, proceso, testimonios, preguntas frecuentes,
+   cotizador y barra fija en celular. Usa los tokens de styles.css.
+   ============================================================ */
+.mx-grad { background: linear-gradient(90deg, var(--accent, #77f2c8), var(--accent-2, #7b61ff) 55%, var(--accent-3, #ffb86b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mx-head { text-align: center; max-width: 720px; margin: 0 auto 50px; }
+.mx-head h2 { font-size: clamp(30px, 4.2vw, 54px); letter-spacing: -1.5px; line-height: 1.05; margin: 10px 0 14px; }
+.mx-head p { color: rgba(255,255,255,.66); font-size: 17px; margin: 0; }
+.section--light .mx-head p { color: #4b5563; }
+
+/* ─── Franja de cifras ─────────────────────────────────────────────── */
+.mx-cifras { padding: 0 0 70px; }
+.mx-cifras__grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid rgba(255,255,255,.09); border-radius: 26px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); overflow: hidden; }
+.mx-cifra { padding: 28px 26px; position: relative; }
+.mx-cifra + .mx-cifra::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: rgba(255,255,255,.1); }
+.mx-cifra b { display: block; font-size: clamp(38px, 4.4vw, 58px); font-weight: 800; letter-spacing: -2px; line-height: 1; }
+.mx-cifra span { display: block; margin-top: 8px; color: rgba(255,255,255,.62); font-size: 14px; }
+
+/* ─── Proceso ──────────────────────────────────────────────────────── */
+.mx-proceso { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: paso; position: relative; }
+.mx-paso { position: relative; padding: 26px 22px; border-radius: 22px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); transition: transform .3s, border-color .3s, background .3s; }
+.mx-paso:hover { transform: translateY(-6px); border-color: rgba(119,242,200,.4); background: rgba(255,255,255,.05); }
+.mx-paso::before { counter-increment: paso; content: "0" counter(paso); display: block; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--accent, #77f2c8); margin-bottom: 14px; }
+.mx-paso .ico { font-size: 28px; margin-bottom: 12px; display: block; }
+.mx-paso h3 { font-size: 18px; margin: 0 0 8px; }
+.mx-paso p { font-size: 14px; color: rgba(255,255,255,.62); line-height: 1.55; margin: 0; }
+.mx-paso:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,.25); font-size: 18px; z-index: 1; }
+
+/* ─── Testimonios ──────────────────────────────────────────────────── */
+.mx-testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.mx-testimonio { padding: 28px; border-radius: 24px; border: 1px solid rgba(0,0,0,.08); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.05); }
+.mx-testimonio blockquote { margin: 0 0 20px; font-size: 16px; line-height: 1.65; color: #1f2937; }
+.mx-testimonio blockquote::before { content: "“"; display: block; font-size: 54px; line-height: .6; color: var(--accent-2, #7b61ff); margin-bottom: 10px; }
+.mx-testimonio footer { display: flex; align-items: center; gap: 12px; }
+.mx-testimonio img, .mx-testimonio .ini { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
+.mx-testimonio .ini { display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent-2, #7b61ff), var(--accent-3, #ffb86b)); }
+.mx-testimonio footer b { display: block; font-size: 14.5px; color: #111827; } .mx-testimonio footer span { font-size: 13px; color: #6b7280; }
+
+/* ─── Preguntas frecuentes ─────────────────────────────────────────── */
+.mx-faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.mx-faq details { border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: rgba(255,255,255,.03); transition: border-color .3s, background .3s; }
+.mx-faq details[open] { border-color: rgba(119,242,200,.35); background: rgba(255,255,255,.05); }
+.mx-faq summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 24px; font-size: 17px; font-weight: 700; position: relative; }
+.mx-faq summary::-webkit-details-marker { display: none; }
+.mx-faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 400; background: rgba(255,255,255,.08); transition: transform .3s, background .3s; }
+.mx-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); background: var(--accent, #77f2c8); color: #0a0b0f; }
+.mx-faq .resp { padding: 0 24px 22px; color: rgba(255,255,255,.7); font-size: 15.5px; line-height: 1.65; }
+.mx-faq .resp a { color: var(--accent, #77f2c8); }
+
+/* ─── Botón «Cotiza tu proyecto» ───────────────────────────────────── */
+.mx-cotizar-btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 24px; border-radius: 999px; border: 0; font: 700 15px/1 inherit; color: #0a0b0f; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent, #77f2c8), #b6f7e1); box-shadow: 0 10px 26px rgba(119,242,200,.3); transition: transform .25s, box-shadow .25s; }
+.mx-cotizar-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(119,242,200,.42); }
+
+/* ─── Cotizador (ventana) ──────────────────────────────────────────── */
+.mx-modal { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5,6,10,.72); backdrop-filter: blur(6px); }
+.mx-modal.abierto { display: flex; animation: mxIn .25s ease; }
+@keyframes mxIn { from { opacity: 0; } to { opacity: 1; } }
+.mx-modal, .mx-modal * { cursor: auto !important; } .mx-modal button, .mx-modal label, .mx-modal a { cursor: pointer !important; }
+.mx-caja { width: min(640px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #10121a; color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: mxSube .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes mxSube { from { transform: translateY(24px); } to { transform: none; } }
+.mx-caja__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.mx-caja__top b { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent, #77f2c8); }
+.mx-cerrar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #fff; font-size: 20px; }
+.mx-progreso { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 24px; }
+.mx-progreso i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent, #77f2c8), var(--accent-2, #7b61ff)); transition: width .4s ease; }
+.mx-paso-c h3 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.5px; }
+.mx-paso-c > p { color: rgba(255,255,255,.6); margin: 0 0 18px; font-size: 14.5px; }
+.mx-opciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mx-op { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); font-size: 14.5px; font-weight: 600; transition: border-color .2s, background .2s, transform .2s; color: #fff; text-align: left; }
+.mx-op:hover { border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+.mx-op .e { font-size: 22px; } .mx-op input { display: none; }
+.mx-op.sel { border-color: var(--accent, #77f2c8); background: rgba(119,242,200,.1); }
+.mx-campos { display: grid; gap: 12px; }
+.mx-campos label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.7); }
+.mx-campos input, .mx-campos textarea { width: 100%; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font-family: inherit; font-size: 15px; padding: 12px 14px; outline: none; cursor: text !important; }
+.mx-campos input:focus, .mx-campos textarea:focus { border-color: var(--accent, #77f2c8); }
+.mx-resumen { border: 1px dashed rgba(255,255,255,.2); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 14px; }
+.mx-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+.mx-nav button { border: 0; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 14.5px; line-height: 1; padding: 14px 22px; }
+.mx-atras { background: rgba(255,255,255,.08); color: #fff; }
+.mx-sig { background: #fff; color: #0a0b0f; margin-left: auto; }
+.mx-sig:disabled { opacity: .4; cursor: not-allowed !important; }
+.mx-enviar { background: #25D366 !important; color: #fff !important; }
+.mx-nota { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 10px; }
+
+/* ─── Barra fija en celular ────────────────────────────────────────── */
+.mx-barra { display: none; }
+@media (max-width: 720px) {
+  .mx-barra { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 900; display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(16,18,26,.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: translateY(130%); transition: transform .35s ease; }
+  .mx-barra.ver { transform: none; }
+  .mx-barra a, .mx-barra button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 13px 10px; font: 700 14px/1 inherit; text-decoration: none; }
+  .mx-barra .c { background: var(--accent, #77f2c8); color: #0a0b0f; }
+  .mx-barra .w { background: #25D366; color: #fff; }
+  body.mx-con-barra .floating-actions { bottom: 84px !important; transition: bottom .35s; }
+}
+
+@media (max-width: 1100px) { .mx-proceso { grid-template-columns: repeat(3, 1fr); } .mx-paso::after { display: none; } }
+@media (max-width: 720px) {
+  .mx-cifras__grid { grid-template-columns: repeat(2, 1fr); }
+  .mx-cifra:nth-child(3)::before { display: none; }
+  .mx-proceso { grid-template-columns: 1fr; }
+  .mx-opciones { grid-template-columns: 1fr; }
+  .mx-caja { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .mx-modal.abierto, .mx-caja, .mx-barra { animation: none; transition: none; } }
