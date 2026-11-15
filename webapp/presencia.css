@@ -72,3 +72,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pais__bandera svg, .pais__bandera::after, .presencia__linea::after, .pais__punto, .pais__mas, .pais__estado i { animation: none !important; }
 }
+
+.presencia__mas { display: inline-block; margin-top: 22px; color: #0a0b0f; background: var(--accent, #77f2c8); font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 999px; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.presencia__mas:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(119,242,200,.3); }

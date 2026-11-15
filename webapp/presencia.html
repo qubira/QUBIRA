@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QUBIRA | Presencia regional</title>
+    <meta name="description" content="QUBIRA: empresa peruana de desarrollo de software con visión latinoamericana. Sede principal en Perú, próxima sede en Argentina y expansión a Chile." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css?v=20261114b" />
+    <link rel="stylesheet" href="presencia-pagina.css?v=2" />
+    <link
+      rel="icon"
+      href="https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png"
+      type="image/png"
+    />
+    <!-- Contador de visitas QUBIRA (Sitios web, panel OCM) -->
+  <script src="cookies.js?v=4"></script>
+  <script src="https://api-qubira.onrender.com/api/public/sitios/t.js?s=qubira" data-sitio="qubira" data-consentimiento="qubira_cookies" defer></script>
+</head>
+  <body>
+    <div class="noise"></div>
+    <div class="grid-glow"></div>
+
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a href="/" class="brand">
+          <img
+            src="https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png"
+            alt="Logo Qubira"
+            class="brand__logo"
+          />
+          <span class="brand__text">QUBIRA</span>
+        </a>
+
+        <nav class="nav nav--desktop">
+          <a href="/#services">Servicios</a>
+          <a href="/#cases">Casos</a>
+          <a href="proyectos.html">Proyectos</a>
+          <a href="bolsa-trabajo.html">Bolsa de trabajo</a>
+          <a href="/#manifesto">Método</a>
+          <a href="/#seguridad">Seguridad</a>
+          <a href="presencia.html">Presencia</a>
+          <a href="/#contact">Contacto</a>
+        </nav>
+
+        <button class="menu-btn" id="openMenu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="fullscreen-menu" id="fullscreenMenu" aria-hidden="true">
+      <div class="fullscreen-menu__panel">
+        <div class="fullscreen-menu__top">
+          <a href="/" class="brand brand--dark">
+            <img
+              src="https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png"
+              alt="Logo Qubira"
+              class="brand__logo"
+            />
+            <span class="brand__text">QUBIRA</span>
+          </a>
+
+          <button class="menu-close" id="closeMenu" aria-label="Cerrar menú">
+            ×
+          </button>
+        </div>
+
+        <div class="fullscreen-menu__content">
+          <div class="fullscreen-menu__left">
+            <p class="menu-eyebrow">Ingeniería, diseño y crecimiento</p>
+            <h2>Construimos<br />productos con<br />criterio.</h2>
+          </div>
+
+          <div class="fullscreen-menu__right">
+            <div class="menu-group">
+              <span class="menu-line"></span>
+              <a href="/#services">SERVICIOS</a>
+              <a href="/#partners">STACK</a>
+              <a href="/#cases">CASOS</a>
+              <a href="proyectos.html">PROYECTOS</a>
+              <a href="bolsa-trabajo.html">BOLSA DE TRABAJO</a>
+              <a href="/#awards">RECONOCIMIENTOS</a>
+            </div>
+
+            <div class="menu-group">
+              <span class="menu-line"></span>
+              <a href="/#manifesto">MÉTODO</a>
+              <a href="presencia.html">PRESENCIA</a>
+              <a href="/#contact">CONTÁCTANOS</a>
+            </div>
+
+            <div class="menu-group">
+              <span class="menu-line"></span>
+              <a href="#">LINKEDIN</a>
+              <a href="#">GITHUB</a>
+              <a href="#">BEHANCE</a>
+              <a href="#">DRIBBBLE</a>
+            </div>
+
+            <div class="menu-group">
+              <span class="menu-line"></span>
+              <a href="https://qubira-login.vercel.app/login.html?redirect=https://qubira.vercel.app/qubiralogin.html" class="qubira-login-link">LOGIN</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="pr">
+      <!-- HERO: mapa de puntos con pines y rutas -->
+      <section class="pr-hero">
+        <div class="pr-aurora" aria-hidden="true"></div>
+        <div class="container pr-hero__grid">
+          <div>
+            <p class="eyebrow pr-ap">PRESENCIA REGIONAL</p>
+            <h1 class="pr-ap" style="--d:.08s">Una empresa peruana con <span class="pr-grad">visión latinoamericana.</span></h1>
+            <p class="pr-lead pr-ap" style="--d:.16s">Nacimos en Perú y llevamos nuestra forma de construir producto digital —estrategia, diseño, ingeniería y automatización— a nuevos países de la región, con equipos cercanos y en tu mismo horario.</p>
+            <div class="pr-ctas pr-ap" style="--d:.24s">
+              <a class="pr-btn pr-btn--1" href="#ruta">Ver nuestra ruta ↓</a>
+              <a class="pr-btn pr-btn--2" href="/#contact">Hablemos de tu proyecto</a>
+            </div>
+            <div class="pr-chips pr-ap" id="pr-chips" style="--d:.32s"></div>
+          </div>
+          <div class="pr-mapa pr-ap" id="pr-mapa" style="--d:.2s"></div>
+        </div>
+        <div class="pr-scroll" aria-hidden="true"></div>
+      </section>
+
+      <!-- CIFRAS -->
+      <section class="section" style="padding-top:20px">
+        <div class="container"><div class="pr-cifras" id="pr-cifras"></div></div>
+      </section>
+
+      <!-- RUTA DE EXPANSIÓN -->
+      <section class="section" id="ruta">
+        <div class="container">
+          <div class="pr-titulo pr-ap">
+            <p class="eyebrow">NUESTRA RUTA</p>
+            <h2>Crecemos paso a paso, <span class="pr-grad">país a país.</span></h2>
+            <p>Cada nueva sede nace para estar más cerca de nuestros clientes, entender su mercado y acompañarlos en tiempo real.</p>
+          </div>
+          <div class="pr-ruta" id="pr-ruta"></div>
+        </div>
+      </section>
+
+      <!-- PAÍSES -->
+      <section class="section">
+        <div class="container">
+          <div class="pr-titulo pr-ap">
+            <p class="eyebrow">DÓNDE ESTAMOS</p>
+            <h2>Presencia que se <span class="pr-grad">siente cerca.</span></h2>
+            <p>Los mismos estándares de calidad y el mismo equipo detrás, en cada país donde operamos.</p>
+          </div>
+          <div id="pr-paises"></div>
+        </div>
+      </section>
+
+      <!-- CÓMO TRABAJAMOS -->
+      <section class="section">
+        <div class="container">
+          <div class="pr-titulo pr-ap">
+            <p class="eyebrow">CÓMO TRABAJAMOS</p>
+            <h2>La distancia <span class="pr-grad">no se nota.</span></h2>
+            <p>Un solo equipo, conectado entre países, con procesos pensados para trabajar juntos aunque estemos lejos.</p>
+          </div>
+          <div class="pr-ventajas">
+            <div class="pr-ventaja pr-ap"><div class="ico">🕒</div><h3>Tu mismo horario</h3><p>Operamos en husos horarios cercanos (GMT-5 a GMT-3): reuniones y respuestas en tiempo real, sin esperas.</p></div>
+            <div class="pr-ventaja pr-ap" style="--d:.08s"><div class="ico">💬</div><h3>Español nativo</h3><p>Hablamos tu idioma y entendemos tu mercado: menos malentendidos, decisiones más rápidas.</p></div>
+            <div class="pr-ventaja pr-ap" style="--d:.16s"><div class="ico">🔐</div><h3>Mismos estándares</h3><p>Seguridad, calidad y metodología idénticas en todas nuestras sedes, con procesos documentados.</p></div>
+            <div class="pr-ventaja pr-ap" style="--d:.24s"><div class="ico">🤝</div><h3>Cercanía real</h3><p>Equipo local cuando lo necesitas y soporte continuo durante todo el ciclo de tu producto.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LLAMADO A LA ACCIÓN -->
+      <section class="section">
+        <div class="container">
+          <div class="pr-cta pr-ap">
+            <p class="eyebrow">¿TU EMPRESA ESTÁ EN OTRO PAÍS?</p>
+            <h2>Llevemos tu proyecto <span class="pr-grad">al siguiente nivel.</span></h2>
+            <p>Trabajamos con empresas de toda Latinoamérica. Cuéntanos qué necesitas y te respondemos el mismo día.</p>
+            <div class="pr-ctas">
+              <a class="pr-btn pr-btn--1" href="https://wa.me/51924687363" target="_blank" rel="noopener" data-wa="presencia">Escríbenos por WhatsApp</a>
+              <a class="pr-btn pr-btn--2" href="/#contact">Ir a contacto</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <!-- BOTONES FLOTANTES -->
+    <div class="floating-actions">
+      <button
+        type="button"
+        id="chatbot-button"
+        class="chatbot-float"
+        aria-label="Abrir chatbot"
+      >
+        <img
+          src="imagen/logo_chatbot_fondo_transparente.png"
+          alt="Chat QUBIRA"
+          class="chatbot-float-img"
+        />
+        <span class="chatbot-float-label">Chat</span>
+      </button>
+
+      <a
+        href="https://wa.me/51924687363"
+        class="whatsapp-float"
+        target="_blank"
+        aria-label="Abrir WhatsApp"
+        data-wa="floating"
+      >
+        <svg viewBox="0 0 32 32">
+          <path
+            fill="white"
+            d="M16.04 3C9.41 3 4 8.39 4 15.02c0 2.65.86 5.1 2.33 7.09L4 29l7.06-2.27a11.96 11.96 0 0 0 4.98 1.09h.01c6.63 0 12.04-5.39 12.04-12.02C28.09 8.39 22.67 3 16.04 3Zm6.99 16.98c-.3.85-1.76 1.62-2.43 1.72-.63.09-1.41.13-2.27-.15-.52-.17-1.19-.39-2.05-.76-3.6-1.56-5.94-5.21-6.12-5.45-.18-.24-1.46-1.94-1.46-3.7 0-1.76.92-2.62 1.24-2.98.33-.36.72-.45.96-.45.24 0 .48 0 .69.01.22.01.51-.08.8.61.3.73 1.01 2.51 1.1 2.69.09.18.15.39.03.63-.12.24-.18.39-.36.6-.18.21-.38.46-.54.62-.18.18-.37.38-.16.74.21.36.94 1.55 2.02 2.51 1.39 1.24 2.56 1.63 2.92 1.81.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.8-.18.33.12 2.07.98 2.43 1.15.36.18.6.27.69.42.09.15.09.87-.21 1.72Z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- VENTANA DEL CHATBOT -->
+    <div id="chatbot-window" class="chatbot-window" aria-hidden="true">
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <img
+            src="imagen/logo_chatbot_fondo_transparente.png"
+            alt="QUBIRA"
+            class="chatbot-header-logo"
+          />
+          <div>
+            <strong>QUBIRA Assistant</strong>
+            <span>
+              <span class="chatbot-online-dot"></span>
+              En línea ahora
+            </span>
+          </div>
+        </div>
+
+        <div class="chatbot-header__actions">
+          <button
+            type="button"
+            id="expand-chatbot"
+            aria-label="Agrandar chatbot"
+          >
+            ⛶
+          </button>
+          <button type="button" id="close-chatbot" aria-label="Cerrar chatbot">
+            ×
+          </button>
+        </div>
+      </div>
+
+      <div id="chatbot-content" class="chatbot-content">
+        <div class="chatbot-message bot-message">
+          ¡Hola! Soy el asistente de QUBIRA. Puedo ayudarte con servicios,
+          precios, contacto, horarios, proyectos y metodología.
+        </div>
+      </div>
+
+      <div class="chatbot-form">
+        <input
+          type="text"
+          id="chatbot-input"
+          placeholder="Escribe tu pregunta..."
+          autocomplete="off"
+        />
+        <button type="button" id="send-chatbot">Enviar</button>
+      </div>
+    </div>
+
+    <!-- VENTANA DE POSTULACIÓN -->
+    <div id="apply-window" class="apply-window" aria-hidden="true">
+      <div class="apply-card">
+        <div class="apply-header">
+          <div class="apply-header__top">
+            <div>
+              <strong id="apply-job-title">Postular</strong>
+              <span id="apply-job-sub"></span>
+            </div>
+            <button type="button" id="close-apply" aria-label="Cerrar">×</button>
+          </div>
+          <div id="apply-header-alert" class="apply-header-alert" hidden></div>
+        </div>
+        <div class="apply-body">
+          <div id="apply-info" class="apply-info"></div>
+          <div id="apply-content" class="apply-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=20261115b"></script>
+    <script src="presencia.js?v=2"></script>
+    <script src="presencia-pagina.js?v=1"></script>
+  </body>
+</html>
