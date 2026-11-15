@@ -82,7 +82,7 @@
 .mx-atras { background: rgba(255,255,255,.08); color: #fff; }
 .mx-sig { background: #fff; color: #0a0b0f; margin-left: auto; }
 .mx-sig:disabled { opacity: .4; cursor: not-allowed !important; }
-.mx-enviar { background: #25D366 !important; color: #fff !important; }
+.mx-enviar { background: #25D366 !important; color: #052e16 !important; }
 .mx-nota { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 10px; }
 
 /* ─── Barra fija en celular ────────────────────────────────────────── */
@@ -92,7 +92,7 @@
   .mx-barra.ver { transform: none; }
   .mx-barra a, .mx-barra button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 13px 10px; font: 700 14px/1 inherit; text-decoration: none; }
   .mx-barra .c { background: var(--accent, #77f2c8); color: #0a0b0f; }
-  .mx-barra .w { background: #25D366; color: #fff; }
+  .mx-barra .w { background: #25D366; color: #052e16; }
   body.mx-con-barra .floating-actions { bottom: 84px !important; transition: bottom .35s; }
 }
 

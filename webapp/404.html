@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página no encontrada | QUBIRA</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="https://raw.githubusercontent.com/qubira/IMAGENES/main/logo2.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @view-transition { navigation: auto; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; color: #fff; overflow: hidden;
+      background: radial-gradient(45% 40% at 25% 30%, rgba(123,97,255,.28), transparent 70%), radial-gradient(40% 35% at 80% 70%, rgba(119,242,200,.18), transparent 70%), #0a0b0f; }
+    body::before { content: ""; position: fixed; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 26px 26px; pointer-events: none; }
+    main { position: relative; text-align: center; padding: 24px; max-width: 640px; }
+    .marca { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: 2px; margin-bottom: 30px; }
+    .marca img { width: 38px; height: 38px; object-fit: contain; }
+    .num { font-size: clamp(110px, 24vw, 220px); font-weight: 900; line-height: .9; letter-spacing: -8px; margin: 0;
+      background: linear-gradient(90deg, #77f2c8, #7b61ff 55%, #ffb86b); -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: flotar 5s ease-in-out infinite; }
+    @keyframes flotar { 50% { transform: translateY(-12px); } }
+    h1 { font-size: clamp(24px, 4vw, 34px); margin: 18px 0 10px; letter-spacing: -.5px; }
+    p { color: rgba(255,255,255,.68); font-size: 17px; line-height: 1.6; margin: 0 0 30px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 30px; }
+    .btn { padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s; }
+    .btn:hover { transform: translateY(-2px); }
+    .b1 { background: #fff; color: #0a0b0f; } .b2 { border: 1px solid rgba(255,255,255,.25); color: #fff; }
+    .enlaces { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 14px; }
+    .enlaces a { color: rgba(255,255,255,.6); text-decoration: none; } .enlaces a:hover { color: #77f2c8; }
+    @media (prefers-reduced-motion: reduce) { .num { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="marca" href="/"><img src="/imagen/logo-qubira.webp" width="40" height="30" alt="" />QUBIRA</a>
+    <p class="num" aria-hidden="true">404</p>
+    <h1>Esta página se perdió en el código</h1>
+    <p>La dirección no existe o cambió de lugar. Te dejamos algunos caminos para seguir explorando.</p>
+    <div class="acciones">
+      <a class="btn b1" href="/">Ir al inicio</a>
+      <a class="btn b2" href="https://wa.me/51924687363" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+    <nav class="enlaces" aria-label="Páginas del sitio">
+      <a href="/#services">Servicios</a><a href="/proyectos.html">Proyectos</a><a href="/presencia.html">Presencia</a><a href="/bolsa-trabajo.html">Bolsa de trabajo</a><a href="/#contact">Contacto</a>
+    </nav>
+  </main>
+</body>
+</html>

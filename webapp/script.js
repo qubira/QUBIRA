@@ -1,3 +1,9 @@
+/* Imágenes de Cloudinary: se piden ya redimensionadas y en el formato más liviano que soporte el navegador */
+function logoLigero(url, ancho) {
+  if (!url || !/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url) || /\/upload\/[^/]*(w_|f_auto)/.test(url)) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${ancho}/`);
+}
+
 'use strict';
 
 /* ============================================================
@@ -730,7 +736,7 @@ cargo build --release` },
 
     panelTitle.textContent = data.title;
     lab.classList.add('is-active');
-    panel.setAttribute('aria-hidden', 'false');
+    panel.setAttribute('aria-hidden', 'false'); panel.inert = false;
     typeCode(data.code);
   }
 
@@ -740,7 +746,7 @@ cargo build --release` },
     clearTimeout(typeTimer);
     chipsWrap.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('is-active'));
     lab.classList.remove('is-active');
-    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('aria-hidden', 'true'); panel.inert = true; // oculto: sus botones no reciben foco
   }
 
   const canHover = window.matchMedia('(hover: hover)').matches;
@@ -892,7 +898,7 @@ async function obtenerCasosPublicados() {
         const tagline = escapeHtml(c.web_tagline || (c.project_type === 'web' ? '💻 Desarrollo Web' : c.project_type === 'mobile' ? '📱 Aplicativo Móvil' : '⚡ Solución Digital'));
         const metric = escapeHtml(c.web_metric || '100%');
         const logo = c.company_logo
-          ? `<img src="${escapeHtml(c.company_logo)}" alt="${name}"/>`
+          ? `<img src="${escapeHtml(logoLigero(c.company_logo, 360))}" alt="${name}" loading="lazy" decoding="async"/>`
           : `<div class="case-logo-fallback" role="img" aria-label="${name}">🚀</div>`;
         const actionBtn = c.website_url ? `
           <a class="case-visit-btn" data-case="${name}" href="${escapeHtml(c.website_url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">↗ Ver sitio</a>
@@ -954,7 +960,7 @@ async function obtenerCasosPublicados() {
     const name = esc(c.name);
     const tag = esc(c.web_tagline || (c.project_type === 'mobile' ? '📱 Aplicativo Móvil' : c.project_type === 'web' ? '💻 Desarrollo Web' : '⚡ Solución Digital'));
     const logo = c.company_logo
-      ? `<span class="project-card__logo project-card__logo--img"><img src="${esc(c.company_logo)}" alt="${name}"/></span>`
+      ? `<span class="project-card__logo project-card__logo--img"><img src="${esc(logoLigero(c.company_logo, 240))}" alt="${name}" loading="lazy" decoding="async"/></span>`
       : '<span class="project-card__logo">🚀</span>';
     const accion = c.website_url
       ? `<a class="case-visit-btn" data-case="${name}" href="${esc(c.website_url)}" target="_blank" rel="noopener noreferrer">↗ Ver sitio</a>`

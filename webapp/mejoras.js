@@ -70,6 +70,14 @@
       ['💬', 'Prefiero conversarlo'], ['💵', 'Hasta S/ 3,000'], ['💰', 'S/ 3,000 – 10,000'], ['🏦', 'S/ 10,000 – 30,000'], ['🚀', 'Más de S/ 30,000'] ] },
   ];
   const resp = { tipo: [], funciones: [], plazo: [], presupuesto: [] };
+  /* Medición del embudo: cada paso queda como un clic «Cotizador · …» en los dos contadores
+     (solo si la persona eligió una opción en el aviso de cookies). */
+  const NOMBRES_PASO = ['1 Tipo de proyecto', '2 Funciones', '3 Plazo', '4 Presupuesto', '5 Contacto'];
+  const vistos = new Set();
+  function marcar(etiqueta) {
+    try { window.qbEvento && window.qbEvento(etiqueta); } catch (_) {}
+    try { typeof track === 'function' && track('click', { label: etiqueta }); } catch (_) {}
+  }
   let paso = 0, modal = null;
 
   function crearModal() {
@@ -83,7 +91,7 @@
   }
   function abrir() {
     if (!modal) crearModal();
-    paso = 0; pintarPaso();
+    paso = 0; vistos.clear(); marcar('Cotizador · 0 Abierto'); pintarPaso();
     modal.classList.add('abierto'); document.documentElement.style.overflow = 'hidden';
   }
   function cerrar() { modal.classList.remove('abierto'); document.documentElement.style.overflow = ''; }
@@ -91,6 +99,7 @@
   function pintarPaso() {
     const total = PASOS.length + 1;
     modal.querySelector('.mx-progreso i').style.width = ((paso + 1) / total * 100) + '%';
+    if (!vistos.has(paso)) { vistos.add(paso); if (paso > 0) marcar('Cotizador · ' + NOMBRES_PASO[paso]); }
     const cuerpo = modal.querySelector('.mx-cuerpo');
     if (paso < PASOS.length) {
       const p = PASOS[paso];
@@ -138,7 +147,8 @@
           lineas.map(([k, v]) => `• ${k}: ${v.length ? v.join(', ') : 'por definir'}`).join('\n') +
           (det ? `\n\n📝 Detalle: ${det}` : '');
         window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-        try { typeof track === 'function' && track('click', { label: 'cotizador_enviado', case_name: resp.tipo[0] || null }); } catch (_) {}
+        marcar('Cotizador · 6 Enviado');
+        if (resp.tipo[0]) marcar('Cotizador · Pide: ' + resp.tipo[0]);
         cerrar();
       });
     }

@@ -2513,3 +2513,15 @@ img{ max-width:100%; display:block; }
 @media (max-width:640px){ #videosWall .video-card{ flex-basis:68vw; } }
 #videosWall .video-card__tt{ inset:0 0 34% 0; }
 #videosWall .video-card__media--tiktok .video-card__play{ top:auto; bottom:42%; }
+
+/* ============================================================
+   Transiciones suaves entre páginas (Chrome/Edge modernos;
+   los demás navegadores simplemente cambian de página como siempre)
+   ============================================================ */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: qbSalir .28s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: qbEntrar .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes qbSalir { to { opacity: 0; transform: translateY(-14px) scale(.985); filter: blur(4px); } }
+@keyframes qbEntrar { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px); } }
+.header { view-transition-name: cabecera; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

@@ -52,7 +52,7 @@
         <text class="sub" x="${izq ? x + 14 : x - 14}" y="${y + 12}" text-anchor="${izq ? 'start' : 'end'}">${p.ciudad} · ${ESTADOS[p.estado]}</text>
       </g>`;
     }).join('');
-    cont.innerHTML = `<svg viewBox="-10 -10 ${W + 20} ${H + 20}" role="img" aria-label="Mapa de nuestra presencia en Sudamérica">${puntos}${arcos}${pines}</svg>`;
+    cont.innerHTML = `<svg viewBox="-10 -10 ${W + 20} ${H + 20}" role="group" aria-label="Mapa de nuestra presencia en Sudamérica">${puntos}${arcos}${pines}</svg>`;
     // Al tocar un pin, baja a la tarjeta de ese país
     cont.querySelectorAll('.pr-pin').forEach(g => {
       const ir = () => document.getElementById('pais-' + g.dataset.pais)?.scrollIntoView({ behavior: 'smooth', block: 'center' });

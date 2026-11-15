@@ -38,6 +38,22 @@ app.use(cors({
   credentials: true,
 }));
 
+/* Encabezados de seguridad (sin CSP de scripts para no romper fuentes,
+   videos ni el chatbot; sí se bloquea que otro sitio incruste esta página). */
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
+    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+    'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://wa.me https://api.whatsapp.com",
+  });
+  next();
+});
+
 app.use(cookieParser());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -107,6 +123,31 @@ app.get('/api/health', (req, res) => {
    ============================================================ */
 app.get('/', (_, res) => res.sendFile(path.join(PUBLIC, 'Index.html')));
 
+/* SEO: robots.txt y sitemap.xml (páginas públicas). Las privadas no se indexan. */
+const SITIO = (process.env.SITIO_URL || 'https://qubira.vercel.app').replace(/\/$/, '');
+const PAGINAS_PUBLICAS = [
+  ['/', 'weekly', '1.0'], ['/proyectos.html', 'weekly', '0.9'], ['/presencia.html', 'monthly', '0.8'],
+  ['/bolsa-trabajo.html', 'daily', '0.8'], ['/constancia.html', 'monthly', '0.5'], ['/politica-privacidad.html', 'yearly', '0.3'],
+];
+app.get('/robots.txt', (_, res) => {
+  res.type('text/plain').send(`User-agent: *
+Allow: /
+Disallow: /control
+Disallow: /login
+Disallow: /api/
+Disallow: /qubiralogin.html
+Disallow: /control.html
+
+Sitemap: ${SITIO}/sitemap.xml
+`);
+});
+app.get('/sitemap.xml', (_, res) => {
+  const hoy = new Date().toISOString().slice(0, 10);
+  res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    PAGINAS_PUBLICAS.map(([ruta, frec, prio]) => `  <url><loc>${SITIO}${ruta}</loc><lastmod>${hoy}</lastmod><changefreq>${frec}</changefreq><priority>${prio}</priority></url>`).join('\n') +
+    '\n</urlset>\n');
+});
+
 /* /login → si ya tiene sesión válida redirige a /control */
 app.get('/login', async (req, res) => {
   res.set({
@@ -175,6 +216,12 @@ app.use(express.static(PUBLIC, {
    ============================================================ */
 app.use('/api/*', (req, res) => {
   res.status(404).json({ ok: false, error: `Ruta ${req.path} no encontrada` });
+});
+
+/* Página 404 con diseño (navegadores); JSON para el resto */
+app.use((req, res) => {
+  if (req.method === 'GET' && req.accepts('html')) return res.status(404).sendFile(path.join(PUBLIC, '404.html'));
+  res.status(404).json({ ok: false, error: 'No encontrado' });
 });
 
 /* ============================================================
