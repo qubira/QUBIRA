@@ -59,8 +59,13 @@ function qubiraUtm() {
   } catch (_) { return {}; }
 }
 
+/* Sin aceptación del aviso de cookies no se registra nada (ver cookies.js) */
+function qubiraConConsentimiento() {
+  try { return typeof window.qubiraConsentimiento === 'function' ? window.qubiraConsentimiento() : false; } catch (_) { return false; }
+}
+
 function track(event_type, extra = {}) {
-  if (QUBIRA_SIN_RASTREO) return;
+  if (QUBIRA_SIN_RASTREO || !qubiraConConsentimiento()) return;
   try {
     const payload = {
       event_type,
@@ -84,7 +89,7 @@ function track(event_type, extra = {}) {
    o cambiando de página (un fetch normal ahí se puede cortar a la
    mitad). Se usa solo para el evento final de tiempo en página. */
 function trackBeacon(event_type, extra = {}) {
-  if (QUBIRA_SIN_RASTREO) return;
+  if (QUBIRA_SIN_RASTREO || !qubiraConConsentimiento()) return;
   try {
     if (!navigator.sendBeacon) { track(event_type, extra); return; }
     const payload = {
@@ -102,6 +107,8 @@ function trackBeacon(event_type, extra = {}) {
 
 (function initAnalytics() {
   track('page_view');
+  // Si la persona acepta el aviso en esta visita, se registra la vista en ese momento
+  window.addEventListener('qubira-consent', () => track('page_view'), { once: true });
 
   /* Clics en cualquier botón o enlace: con su texto se ve qué elementos
      llaman la atención. Se ignoran clics repetidos en el mismo elemento
@@ -1903,6 +1910,10 @@ function initJobsBoard() {
             <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
           </label>
         </div>
+        <label class="apply-consent" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin:4px 0 14px;cursor:pointer">
+          <input type="checkbox" name="acepta_privacidad" required style="margin-top:3px;width:16px;height:16px;flex:none">
+          <span>Acepto que QUBIRA S.A.C. trate mis datos personales para este proceso de selección, según la <a href="politica-privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> (Ley N.° 29733). *</span>
+        </label>
         <button type="submit" class="apply-submit">Enviar postulación</button>
       </form>
     `;
