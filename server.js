@@ -122,6 +122,8 @@ app.get('/api/health', (req, res) => {
    RUTAS HTML PÚBLICAS
    ============================================================ */
 app.get('/', (_, res) => res.sendFile(path.join(PUBLIC, 'Index.html')));
+// Dirección corta impresa en las constancias: «Verifique esta constancia en qubira.vercel.app/verificar»
+app.get(['/verificar', '/verificar/'], (_, res) => res.sendFile(path.join(PUBLIC, 'constancia.html')));
 
 /* SEO: robots.txt y sitemap.xml (páginas públicas). Las privadas no se indexan. */
 const SITIO = (process.env.SITIO_URL || 'https://qubira.vercel.app').replace(/\/$/, '');

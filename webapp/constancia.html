@@ -69,10 +69,10 @@
 
       <div class="card">
         <h1>Verificar constancia de trabajo</h1>
-        <p class="sub">Escanea el código QR del documento o escribe aquí su código de verificación para confirmar que es auténtico.</p>
+        <p class="sub">Escanea el código QR del documento o escribe su código de verificación (el que está bajo el QR) o su número de constancia.</p>
 
         <div class="search-row">
-          <input type="text" id="numero-input" placeholder="Ej. B5C6-1734-BCBA" autocomplete="off" />
+          <input type="text" id="numero-input" placeholder="Ej. B5C6-1734-BCBA u ORH-CST-2026-022" autocomplete="off" />
           <button id="search-btn">Verificar</button>
         </div>
 
@@ -136,8 +136,24 @@
             return;
           }
           const c = data.data;
+          const anulada = c.estado === 'ANULADA';
+          const badge = document.querySelector('.result__badge');
+          badge.textContent = anulada ? `✕ Constancia anulada${c.reemplazadaPor ? ' – reemplazada por ' + c.reemplazadaPor : ''}` : '✓ Documento auténtico';
+          badge.style.background = anulada ? '#fee2e2' : ''; badge.style.color = anulada ? '#991b1b' : '';
           document.getElementById('r-nombre').textContent = `${c.tratamiento || ''} ${c.nombreCompleto}`.trim();
-          document.getElementById('r-numero').textContent = `N.° ${c.numero}`;
+          document.getElementById('r-numero').textContent = `N.° ${c.numero}${c.numeroAnterior ? ` (emitida como ${c.numeroAnterior})` : ''}`;
+          const grid = document.querySelector('#result .grid'), pie = document.querySelector('#result .footer-row');
+          let aviso = document.getElementById('r-aviso');
+          if (!aviso) { aviso = document.createElement('p'); aviso.id = 'r-aviso'; aviso.style.cssText = 'font-size:13px;color:#4b5563;margin:12px 0 0;line-height:1.5'; grid.before(aviso); }
+          if (!c.completa) {
+            // Por número solo se confirma que existe (los números son correlativos): el detalle pide el código del QR
+            grid.style.display = 'none'; pie.style.display = 'none';
+            aviso.textContent = `Constancia emitida el ${fmtDate(c.fechaEmision)}. Para ver todos sus datos y descargarla, escribe el código de verificación que figura bajo el QR del documento.`;
+            aviso.style.display = 'block';
+            result.style.display = 'block';
+            return;
+          }
+          grid.style.display = ''; pie.style.display = ''; aviso.style.display = 'none';
           document.getElementById('r-doc').textContent = `${c.tipoDocumento || ''} ${c.numeroDocumento || ''}`.trim() || '—';
           document.getElementById('r-area').textContent = c.area || '—';
           document.getElementById('r-cargo').textContent = c.cargo || '—';
