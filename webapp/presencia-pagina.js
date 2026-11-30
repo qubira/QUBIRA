@@ -53,6 +53,16 @@
       </g>`;
     }).join('');
     cont.innerHTML = `<svg viewBox="-10 -10 ${W + 20} ${H + 20}" role="group" aria-label="Mapa de nuestra presencia en Sudamérica">${puntos}${arcos}${pines}</svg>`;
+    // Representante de la sede principal, anclada a su pin en el mapa
+    const rep = sede.representante;
+    if (rep) {
+      const x = ((px(sede.lon) + 10) / (W + 20) * 100).toFixed(2), y = ((py(sede.lat) + 10) / (H + 20) * 100).toFixed(2);
+      const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      cont.insertAdjacentHTML('beforeend', `<figure class="pr-mapa-rep" style="--x:${x}%;--y:${y}%">
+          <img src="${esc(rep.foto)}" alt="${esc(rep.nombre)}, ${esc(rep.cargo)}" width="480" height="576" decoding="async">
+          <figcaption><small>Representante en ${esc(sede.nombre)}</small><b>${esc(rep.nombre)}</b><span>${esc(rep.cargo)}</span></figcaption>
+        </figure>`);
+    }
     // Al tocar un pin, baja a la tarjeta de ese país
     cont.querySelectorAll('.pr-pin').forEach(g => {
       const ir = () => document.getElementById('pais-' + g.dataset.pais)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
