@@ -9,7 +9,8 @@
   const PAISES = [
     { codigo: 'pe', nombre: 'Perú', estado: 'activo', etiqueta: 'Sede principal', fase: 'Fase 1',
       detalle: 'Nuestra casa matriz. Desde aquí diseñamos, desarrollamos y acompañamos cada proyecto.',
-      fecha: 'Operando', huso: 'GMT-5', ciudad: 'Lima', lon: -77.04, lat: -12.05 },
+      fecha: 'Operando', huso: 'GMT-5', ciudad: 'Lima', lon: -77.04, lat: -12.05,
+      representante: { nombre: 'Melani A. Luyo R.', cargo: 'Presidenta del Directorio - ADG', foto: 'imagen/representante-peru.webp' } },
     { codigo: 'ar', nombre: 'Argentina', estado: 'pronto', etiqueta: 'Próxima sede', fase: 'Fase 2',
       detalle: 'Abrimos operaciones para acompañar de cerca a empresas argentinas.',
       fecha: 'Muy pronto', huso: 'GMT-3', ciudad: 'Buenos Aires', lon: -58.38, lat: -34.6 },
@@ -27,7 +28,18 @@
       '<path fill="#fff" d="M150 75 L176 155 L260 155 L192 204 L218 284 L150 235 L82 284 L108 204 L40 155 L124 155Z"/></svg>',
   };
   const ESTADOS = { activo: 'Sede activa', pronto: 'Próximamente', plan: 'En expansión' };
-  window.QB_PRESENCIA = { PAISES, BANDERAS, ESTADOS };
+
+  // Tarjeta del representante del país (opcional: solo si el país tiene `representante`)
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function representanteHTML(p, clase = 'rep') {
+    const r = p.representante;
+    if (!r) return '';
+    return `<figure class="${clase}">
+        <img class="${clase}__foto" src="${esc(r.foto)}" alt="${esc(r.nombre)}, ${esc(r.cargo)}" width="480" height="576" loading="lazy" decoding="async">
+        <figcaption><small>Representante en ${esc(p.nombre)}</small><b>${esc(r.nombre)}</b><span>${esc(r.cargo)}</span></figcaption>
+      </figure>`;
+  }
+  window.QB_PRESENCIA = { PAISES, BANDERAS, ESTADOS, representanteHTML };
 
   // ─── Sección resumida del inicio ───────────────────────────────────────────
   function render() {
@@ -50,6 +62,7 @@
           <span class="pais__estado"><i></i>${ESTADOS[p.estado]}</span>
           <h3 class="pais__nombre">${p.nombre}</h3>
           <p class="pais__detalle"><strong>${p.etiqueta}.</strong> ${p.detalle}</p>
+          ${representanteHTML(p, 'rep')}
           <span class="pais__fecha">${p.fecha}</span>
         </article>`).join('') +
       `<article class="pais pais--siguiente">

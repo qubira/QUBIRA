@@ -5,7 +5,7 @@
    Los países salen de window.QB_PRESENCIA (presencia.js).
    ============================================================ */
 (function () {
-  const { PAISES, BANDERAS, ESTADOS } = window.QB_PRESENCIA || { PAISES: [], BANDERAS: {}, ESTADOS: {} };
+  const { PAISES, BANDERAS, ESTADOS, representanteHTML = () => '' } = window.QB_PRESENCIA || { PAISES: [], BANDERAS: {}, ESTADOS: {} };
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
 
@@ -104,6 +104,7 @@
             <div><small>HUSO HORARIO</small><b>${p.huso}</b></div>
             <div><small>ESTADO</small><b>${p.fecha}</b></div>
           </div>
+          ${representanteHTML(p, 'pr-rep')}
           <div class="pr-servicios">${servicios.map(s => `<span>${s}</span>`).join('')}</div>
         </div>
       </article>`).join('');

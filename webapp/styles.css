@@ -14,6 +14,14 @@
   --radius:28px;
   --max:1260px;
   --ease:cubic-bezier(.22,.61,.36,1);
+  /* Sistema de movimiento — curvas fuertes (Emil Kowalski) */
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);      /* entradas / salidas de UI */
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);  /* movimiento en pantalla */
+  --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);   /* paneles tipo drawer */
+  --dur-press:160ms;
+  --dur-fast:200ms;
+  --dur-base:280ms;
+  --dur-drawer:500ms;
   --shadow:0 18px 80px rgba(0,0,0,.22);
 }
 
@@ -21,11 +29,9 @@
 
 html{
   scroll-behavior:smooth;
-  animation: pageFadeIn .45s ease both;
 }
-@keyframes pageFadeIn{
-  from{ opacity:0; }
-  to  { opacity:1; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
 }
 
 body{
@@ -82,7 +88,6 @@ img{ max-width:100%; display:block; }
   background:
     radial-gradient(circle at 78% 16%,rgba(123,97,255,.22),transparent 20%),
     radial-gradient(circle at 22% 78%,rgba(119,242,200,.1),transparent 24%);
-  transition:background .15s linear;
 }
 
 /* Canvas de partículas */
@@ -96,39 +101,44 @@ img{ max-width:100%; display:block; }
 /* ============================================
    CURSOR PERSONALIZADO
    ============================================ */
-.cursor-ring{
-  position:fixed;
-  top:0; left:0;
-  width:38px; height:38px;
-  border:2px solid rgba(119,242,200,.85);
-  border-radius:50%;
-  pointer-events:none;
-  z-index:9999;
-  transform:translate(-50%,-50%);
-  transition:width .3s var(--ease), height .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), opacity .3s;
-  will-change:left,top;
-}
+/* El JS mueve el contenedor con transform (compositor, sin layout);
+   el tamaño cambia con scale en el ::before, no con width/height. */
+.cursor-ring,
 .cursor-dot{
   position:fixed;
   top:0; left:0;
-  width:6px; height:6px;
-  background:#77f2c8;
-  border-radius:50%;
   pointer-events:none;
   z-index:9999;
-  transform:translate(-50%,-50%);
-  will-change:left,top;
+  will-change:transform;
 }
-.cursor-ring.is-hovering{
-  width:64px; height:64px;
+.cursor-ring{ width:38px; height:38px; margin:-19px 0 0 -19px; }
+.cursor-dot{
+  width:6px; height:6px; margin:-3px 0 0 -3px;
+  background:#77f2c8;
+  border-radius:50%;
+}
+.cursor-ring::before{
+  content:"";
+  position:absolute; inset:0;
+  border:2px solid rgba(119,242,200,.85);
+  border-radius:50%;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) ease,
+    border-color var(--dur-base) ease;
+}
+.cursor-ring.is-hovering::before{
+  transform:scale(1.6);
   background:rgba(123,97,255,.1);
   border-color:rgba(123,97,255,.9);
 }
-.cursor-ring.is-clicking{
-  width:24px; height:24px;
+/* Clic: se contrae rápido; al soltar vuelve con la misma curva */
+.cursor-ring.is-clicking::before{
+  transform:scale(.65);
   background:rgba(119,242,200,.25);
+  transition-duration:var(--dur-press);
 }
-@media (hover:none){
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion: reduce){
   .cursor-ring,.cursor-dot{ display:none; }
   body,button,a{ cursor:auto; }
 }
@@ -140,7 +150,10 @@ img{ max-width:100%; display:block; }
   position:fixed;
   top:0; left:0;
   height:3px;
-  width:0%;
+  width:100%;
+  transform:scaleX(0);           /* el JS actualiza scaleX — sin layout */
+  transform-origin:left center;
+  will-change:transform;
   background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
   z-index:300;
   box-shadow:0 0 14px var(--accent),0 0 28px rgba(119,242,200,.3);
@@ -153,14 +166,15 @@ img{ max-width:100%; display:block; }
   position:fixed;
   pointer-events:none;
   z-index:9998;
-  width:10px; height:10px;
+  width:130px; height:130px;
+  margin:-65px 0 0 -65px;
   border-radius:50%;
-  transform:translate(-50%,-50%);
   background:rgba(119,242,200,.35);
-  animation:ripple-out .65s ease-out forwards;
+  animation:ripple-out .5s var(--ease-out) forwards;
 }
 @keyframes ripple-out{
-  to{ width:130px; height:130px; opacity:0; }
+  from{ transform:scale(.08); opacity:1; }
+  to  { transform:scale(1);   opacity:0; }
 }
 
 /* ============================================
@@ -175,7 +189,7 @@ img{ max-width:100%; display:block; }
   padding:0 18px;
   display:flex;
   justify-content:center;
-  transition:transform .4s var(--ease),opacity .4s var(--ease);
+  transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out);
 }
 
 .header.is-hidden{
@@ -244,16 +258,19 @@ img{ max-width:100%; display:block; }
   content:"";
   position:absolute;
   left:0; bottom:-8px;
-  width:0; height:2px;
+  width:100%; height:2px;
+  transform:scaleX(0);
+  transform-origin:right center;
   background:var(--accent);
-  transition:width .3s var(--ease);
+  transition:transform var(--dur-base) var(--ease-out);
   box-shadow:0 0 8px var(--accent);
 }
 .nav a:hover{
   color:var(--accent);
   text-shadow:0 0 20px rgba(119,242,200,.4);
 }
-.nav a:hover::after{ width:100%; }
+/* Entra desde la izquierda y sale hacia la derecha */
+.nav a:hover::after{ transform:scaleX(1); transform-origin:left center; }
 
 .menu-btn{
   width:52px; height:52px;
@@ -282,7 +299,10 @@ img{ max-width:100%; display:block; }
   position:fixed; inset:0;
   z-index:40;
   opacity:0; visibility:hidden; pointer-events:none;
-  transition:opacity .45s var(--ease),visibility .45s var(--ease);
+  transition:opacity var(--dur-base) ease,visibility 0s linear var(--dur-drawer);
+}
+.fullscreen-menu.is-open{
+  transition:opacity var(--dur-base) ease,visibility 0s;
 }
 .fullscreen-menu.is-open{
   opacity:1; visibility:visible; pointer-events:auto;
@@ -298,7 +318,7 @@ img{ max-width:100%; display:block; }
   background:var(--light);
   color:#111;
   transform:translateY(-100%);
-  transition:transform .6s var(--ease);
+  transition:transform var(--dur-drawer) var(--ease-drawer);
   overflow:auto;
 }
 .fullscreen-menu.is-open .fullscreen-menu__panel{ transform:translateY(0); }
@@ -505,7 +525,7 @@ img{ max-width:100%; display:block; }
   letter-spacing:.08em;
   position:relative;
   overflow:hidden;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),translate 120ms linear;
 }
 .btn::before{
   content:"";
@@ -999,7 +1019,7 @@ img{ max-width:100%; display:block; }
   width:8px; height:8px; border-radius:50%;
   background:rgba(0,0,0,.18);
   cursor:pointer;
-  transition:all .35s var(--ease);
+  transition:width var(--dur-base) var(--ease-out),border-radius var(--dur-base) var(--ease-out),background-color var(--dur-fast) ease;
   border:none; padding:0;
 }
 .carousel-dot.is-active{ width:26px; border-radius:4px; }
@@ -1349,7 +1369,7 @@ img{ max-width:100%; display:block; }
   color:rgba(200,218,255,.85);
   pointer-events:none;
   opacity:0;
-  transition:opacity .22s ease, transform .22s ease;
+  transition:opacity .18s var(--ease-out), transform .18s var(--ease-out);
   z-index:100;
   text-align:center;
   box-shadow:0 8px 28px rgba(0,0,0,.45);
@@ -1516,24 +1536,19 @@ img{ max-width:100%; display:block; }
 /* ============================================
    REVEAL ON SCROLL
    ============================================ */
+/* El JS escalona (≈60 ms) los elementos que entran juntos y, al
+   terminar, quita la clase .reveal para que cada tarjeta recupere sus
+   propias transiciones de hover (sin retrasos heredados). */
 .reveal{
   opacity:0;
-  transform:translateY(36px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transform:translateY(24px);
+  transition:opacity .6s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--reveal-delay,0ms);
 }
 .reveal.is-visible{
   opacity:1;
   transform:translateY(0);
 }
-/* Stagger dentro de la misma sección */
-.reveal:nth-child(2){ transition-delay:.1s; }
-.reveal:nth-child(3){ transition-delay:.2s; }
-.reveal:nth-child(4){ transition-delay:.3s; }
-.reveal:nth-child(5){ transition-delay:.4s; }
-.reveal:nth-child(6){ transition-delay:.5s; }
-.reveal:nth-child(7){ transition-delay:.6s; }
-.reveal:nth-child(8){ transition-delay:.7s; }
-
 /* ============================================
    TILT + MAGNETIC
    ============================================ */
@@ -1586,9 +1601,22 @@ img{ max-width:100%; display:block; }
   display:none; flex-direction:column;
   overflow:hidden;
   border:1px solid rgba(0,0,0,.08);
-  transition:all .35s var(--ease);
+  /* Sale del botón flotante (abajo a la derecha) y vuelve a él */
+  transform-origin:bottom right;
+  opacity:0;
+  transform:translateY(12px) scale(.96);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    width var(--dur-base) var(--ease-in-out),
+    height var(--dur-base) var(--ease-in-out),
+    border-radius var(--dur-base) var(--ease-in-out),
+    display var(--dur-base) allow-discrete;
 }
-.chatbot-window.is-open{ display:flex; }
+.chatbot-window.is-open{ display:flex; opacity:1; transform:none; }
+@starting-style{
+  .chatbot-window.is-open{ opacity:0; transform:translateY(12px) scale(.96); }
+}
 .chatbot-window.is-expanded{
   top:0; right:0; bottom:0;
   width:50vw; max-width:none;
@@ -2228,8 +2256,8 @@ img{ max-width:100%; display:block; }
 /* Tarjeta de video — común a ambas vistas */
 .video-card{
   opacity:0;
-  transform:translateY(26px);
-  transition:opacity .6s ease, transform .6s var(--ease);
+  transform:translateY(20px);
+  transition:opacity .5s var(--ease-out), transform .6s var(--ease-out);
 }
 .video-card.is-visible{
   opacity:1;
@@ -2519,9 +2547,107 @@ img{ max-width:100%; display:block; }
    los demás navegadores simplemente cambian de página como siempre)
    ============================================================ */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: qbSalir .28s cubic-bezier(.4,0,1,1) both; }
-::view-transition-new(root) { animation: qbEntrar .45s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes qbSalir { to { opacity: 0; transform: translateY(-14px) scale(.985); filter: blur(4px); } }
-@keyframes qbEntrar { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px); } }
+/* Salida corta y sin ease-in; entrada con ease-out fuerte. Blur leve
+   (≤2px) solo para disimular el cruce de las dos páginas. */
+::view-transition-old(root) { animation: qbSalir .2s var(--ease-out) both; }
+::view-transition-new(root) { animation: qbEntrar .38s var(--ease-out) both; }
+@keyframes qbSalir { to { opacity: 0; transform: translateY(-8px); filter: blur(2px); } }
+@keyframes qbEntrar { from { opacity: 0; transform: translateY(12px); filter: blur(2px); } }
 .header { view-transition-name: cabecera; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) { animation: qbFundido .2s ease both reverse; }
+  ::view-transition-new(root) { animation: qbFundido .2s ease both; }
+}
+@keyframes qbFundido { from { opacity: 0; } }
+
+/* ============================================================
+   SISTEMA DE MOVIMIENTO — ajustes globales
+   ============================================================ */
+
+/* ── Entrada del hero (una sola vez por carga): animación CSS para que
+   corra en el compositor mientras la página todavía está cargando. ── */
+.hero .hero__content.reveal,
+.hero .hero__visual.reveal{ opacity:1; transform:none; transition:none; }
+
+.hero__content > *{
+  animation:qbHeroIn .7s var(--ease-out) both;
+}
+.hero__content > :nth-child(1){ animation-delay:40ms; }
+.hero__content > :nth-child(2){ animation-delay:110ms; }
+.hero__content > :nth-child(3){ animation-delay:200ms; }
+.hero__content > :nth-child(4){ animation-delay:270ms; }
+.hero__visual{
+  animation:qbHeroVisual .9s var(--ease-out) 180ms both;
+}
+@keyframes qbHeroIn{
+  from{ opacity:0; transform:translateY(16px); }
+}
+@keyframes qbHeroVisual{
+  from{ opacity:0; transform:scale(.96); }
+}
+
+/* ── Feedback al presionar: sutil y rápido ── */
+.btn:active,
+.menu-btn:active,
+.menu-close:active,
+.carousel-btn:active,
+.lang-chip:active,
+.video-card__btn:active,
+.presencia__mas:active,
+.mx-op:active{
+  transform:scale(.97);
+  transition-duration:var(--dur-press);
+}
+.floating-actions .chatbot-float:active,
+.floating-actions .whatsapp-float:active{
+  transform:scale(.95) !important;
+  transition-duration:var(--dur-press) !important;
+}
+
+/* ── En pantallas táctiles el tap dispara :hover "fantasma".
+   Se anulan los desplazamientos de hover; colores y sombras se mantienen. ── */
+@media (hover:none), (pointer:coarse){
+  .btn:hover,
+  .service:hover,
+  .logo-item:hover,
+  .project-card:hover,
+  .menu-btn:hover,
+  .menu-close:hover,
+  .carousel-btn:hover,
+  .menu-group a:hover,
+  .footer-col a:hover,
+  .video-card__btn:hover,
+  .lang-chip:hover,
+  .pais:hover,
+  .mx-paso:hover{ transform:none; }
+  .floating-actions .chatbot-float:hover,
+  .floating-actions .whatsapp-float:hover{ transform:none !important; }
+  .floating-actions .chatbot-float:hover .chatbot-float-img{ transform:none; }
+}
+
+/* ── Movimiento reducido: menos y más suave, no cero.
+   Se conservan los fundidos (ayudan a entender), se quita el desplazamiento
+   y se detienen los bucles decorativos infinitos. ── */
+@media (prefers-reduced-motion: reduce){
+  .reveal,
+  .video-card{ transform:none !important; transition:opacity .3s ease !important; }
+  .hero__content > *,
+  .hero__visual{ animation:qbFundido .3s ease both; }
+
+  .hero h1 span,
+  .dot,
+  .floating-actions .whatsapp-float,
+  .floating-actions .chatbot-float,
+  .chatbot-header-logo,
+  .cursor{ animation:none !important; }
+  .marquee__track{ animation-play-state:paused; }
+
+  .chatbot-window{ transform:none; }
+  @starting-style{ .chatbot-window.is-open{ transform:none; } }
+  .fullscreen-menu__panel{ transform:none; opacity:0; transition:opacity var(--dur-base) ease; }
+  .fullscreen-menu.is-open .fullscreen-menu__panel{ opacity:1; }
+
+  .btn:hover, .service:hover, .logo-item:hover, .project-card:hover,
+  .menu-group a:hover, .footer-col a:hover, .menu-btn:hover, .menu-close:hover{ transform:none; }
+  .click-ripple{ display:none; }
+}

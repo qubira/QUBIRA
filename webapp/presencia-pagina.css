@@ -116,6 +116,16 @@
 .pr-servicios { display: flex; flex-wrap: wrap; gap: 8px; }
 .pr-servicios span { padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font-size: 13px; color: rgba(255,255,255,.85); background: rgba(255,255,255,.03); }
 
+/* ─── Representante del país (página Presencia) ─── */
+.pr-rep { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; padding: 14px 20px 14px 14px; border-radius: 22px; max-width: 520px;
+  background: linear-gradient(135deg, rgba(119,242,200,.08), rgba(123,97,255,.06)); border: 1px solid rgba(119,242,200,.22); }
+.pr-rep__foto { width: 88px; height: 88px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 3px solid var(--verde); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.pr-rep figcaption { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pr-pais__info .pr-rep small { font-size: 11px; letter-spacing: 1.6px; color: var(--verde); }
+.pr-rep b { font-size: 19px; color: #fff; }
+.pr-rep span { font-size: 14px; color: var(--txt2); }
+@media (max-width: 480px) { .pr-rep { gap: 14px; } .pr-rep__foto { width: 68px; height: 68px; } .pr-rep b { font-size: 17px; } }
+
 /* ─── VENTAJAS ─────────────────────────────────────────────────────────── */
 .pr-ventajas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .pr-ventaja { padding: 28px 24px; border-radius: 24px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); transition: transform .3s, border-color .3s, background .3s; }

@@ -230,42 +230,48 @@ function trackBeacon(event_type, extra = {}) {
 /* ============================================================
    CURSOR MAGNÉTICO PERSONALIZADO
    ============================================================ */
+const QB_REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const QB_FINE_POINTER  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 (function initCursor() {
-  if (window.matchMedia('(hover: none)').matches) return;
+  if (!QB_FINE_POINTER || QB_REDUCE_MOTION) return;
 
   const ring = document.createElement('div');
   ring.className = 'cursor-ring';
   const dot = document.createElement('div');
   dot.className = 'cursor-dot';
   document.body.append(ring, dot);
+  ring.style.transform = dot.style.transform = 'translate3d(-100px, -100px, 0)';
 
   let mx = -100, my = -100;
   let rx = -100, ry = -100;
+  let running = false;
+
+  /* Posición con transform (compositor), no con left/top (layout). */
+  function loop() {
+    rx += (mx - rx) * 0.2;
+    ry += (my - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    /* El bucle se detiene cuando el anillo alcanza al puntero */
+    if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) requestAnimationFrame(loop);
+    else running = false;
+  }
 
   document.addEventListener('mousemove', (e) => {
     mx = e.clientX;
     my = e.clientY;
-    dot.style.left = mx + 'px';
-    dot.style.top  = my + 'px';
-  });
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
 
   document.addEventListener('mousedown', () => ring.classList.add('is-clicking'));
   document.addEventListener('mouseup',   () => ring.classList.remove('is-clicking'));
 
+  /* Delegado: también funciona con elementos que se agregan después */
   const hoverTargets = 'a, button, .tilt-card, .case-panel, .logo-item, .lang-chip, .marquee__track span';
-
-  document.querySelectorAll(hoverTargets).forEach(el => {
-    el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
-    el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
-  });
-
-  (function loop() {
-    rx += (mx - rx) * 0.1;
-    ry += (my - ry) * 0.1;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(loop);
-  })();
+  document.addEventListener('mouseover', (e) => {
+    ring.classList.toggle('is-hovering', !!e.target.closest(hoverTargets));
+  }, { passive: true });
 })();
 
 /* ============================================================
@@ -276,17 +282,26 @@ function trackBeacon(event_type, extra = {}) {
   bar.className = 'scroll-progress';
   document.body.prepend(bar);
 
-  window.addEventListener('scroll', () => {
+  let ticking = false;
+  function update() {
+    ticking = false;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = ((window.scrollY / max) * 100).toFixed(2) + '%';
+    const k = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    bar.style.transform = `scaleX(${k.toFixed(4)})`;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
+  update();
 })();
 
 /* ============================================================
    RIPPLE AL HACER CLICK
    ============================================================ */
 document.addEventListener('click', (e) => {
-  if (e.target.closest('.chatbot-window, .fullscreen-menu, .floating-actions')) return;
+  if (QB_REDUCE_MOTION || !QB_FINE_POINTER) return;
+  if (e.detail === 0) return; /* clic por teclado (Enter/Espacio): sin ripple */
+  if (e.target.closest('.chatbot-window, .fullscreen-menu, .floating-actions, input, textarea, select, .mx-modal')) return;
   const r = document.createElement('div');
   r.className = 'click-ripple';
   r.style.left = e.clientX + 'px';
@@ -300,25 +315,30 @@ document.addEventListener('click', (e) => {
    ============================================================ */
 (function initGlowTracker() {
   const glow = document.querySelector('.grid-glow');
-  if (!glow) return;
+  if (!glow || !QB_FINE_POINTER || QB_REDUCE_MOTION) return;
 
   let gx = 78, gy = 16;
   let tx = 78, ty = 16;
+  let running = false;
 
-  document.addEventListener('mousemove', (e) => {
-    tx = (e.clientX / window.innerWidth)  * 100;
-    ty = (e.clientY / window.innerHeight) * 100;
-  }, { passive: true });
-
-  (function loop() {
-    gx += (tx - gx) * 0.05;
-    gy += (ty - gy) * 0.05;
+  /* Repinta un fondo a pantalla completa: solo mientras el brillo se
+     está moviendo, y se detiene al alcanzar el puntero. */
+  function loop() {
+    gx += (tx - gx) * 0.06;
+    gy += (ty - gy) * 0.06;
     glow.style.background = `
       radial-gradient(circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(123,97,255,.28), transparent 28%),
       radial-gradient(circle at ${(100 - gx).toFixed(1)}% ${(100 - gy).toFixed(1)}%, rgba(119,242,200,.14), transparent 26%)
     `;
-    requestAnimationFrame(loop);
-  })();
+    if (Math.abs(tx - gx) > 0.15 || Math.abs(ty - gy) > 0.15) requestAnimationFrame(loop);
+    else running = false;
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    tx = (e.clientX / window.innerWidth)  * 100;
+    ty = (e.clientY / window.innerHeight) * 100;
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
 })();
 
 /* ============================================================
@@ -410,13 +430,14 @@ document.addEventListener('click', (e) => {
       }
     }
 
-    requestAnimationFrame(draw);
+    /* Movimiento reducido: constelación estática (un solo cuadro) */
+    if (!QB_REDUCE_MOTION) requestAnimationFrame(draw);
   }
 
   resize();
   init();
   draw();
-  window.addEventListener('resize', () => { resize(); init(); });
+  window.addEventListener('resize', () => { resize(); init(); if (QB_REDUCE_MOTION) draw(); });
 })();
 
 /* ============================================================
@@ -426,7 +447,14 @@ document.addEventListener('click', (e) => {
   const hero    = document.querySelector('.hero');
   const orb     = document.querySelector('.hero-orb');
   const cards   = [...document.querySelectorAll('.hero-card')];
-  if (!hero) return;
+  if (!hero || QB_REDUCE_MOTION) return;
+
+  /* El bucle solo corre mientras el hero está en pantalla */
+  let heroVisible = true, looping = false;
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    if (heroVisible && !looping) { looping = true; requestAnimationFrame(tick); }
+  }).observe(hero);
 
   /* factores de parallax: positivo = misma dir. mouse, negativo = opuesta */
   const pFactors  = [0.016, -0.026, 0.022];
@@ -449,7 +477,8 @@ document.addEventListener('click', (e) => {
     targetY = 0;
   });
 
-  (function tick() {
+  function tick() {
+    if (!heroVisible) { looping = false; return; }
     const t = performance.now() / 1000;
 
     smoothX += (targetX - smoothX) * 0.055;
@@ -470,7 +499,7 @@ document.addEventListener('click', (e) => {
     }
 
     requestAnimationFrame(tick);
-  })();
+  }
 })();
 
 /* ============================================================
@@ -525,18 +554,51 @@ document.querySelectorAll('.fullscreen-menu a').forEach(l => l.addEventListener(
    REVEAL ON SCROLL
    ============================================================ */
 (function initReveal() {
-  const items = document.querySelectorAll('.reveal');
-  if (!items.length) return;
+  const STEP = 60;      /* ms entre elementos que entran juntos */
+  const MAX_DELAY = 360; /* el escalonado nunca retrasa más que esto */
+
+  /* Al terminar la entrada se quita .reveal: la tarjeta recupera sus
+     propias transiciones de hover sin el retraso del escalonado. */
+  function settle(el) {
+    el.style.removeProperty('--reveal-delay');
+    el.classList.remove('reveal', 'is-visible');
+  }
 
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-      }
-    });
-  }, { threshold: 0.12 });
+    const entering = entries
+      .filter(e => e.isIntersecting)
+      .map(e => e.target)
+      .sort((a, b) => {
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return (ra.top - rb.top) || (ra.left - rb.left);
+      });
 
-  items.forEach(el => obs.observe(el));
+    entering.forEach((el, i) => {
+      obs.unobserve(el);
+      const delay = Math.min(i * STEP, MAX_DELAY);
+      el.style.setProperty('--reveal-delay', delay + 'ms');
+      el.classList.add('is-visible');
+      const done = (ev) => {
+        if (ev.target !== el || ev.propertyName !== 'transform') return;
+        el.removeEventListener('transitionend', done);
+        settle(el);
+      };
+      el.addEventListener('transitionend', done);
+      /* Respaldo por si transitionend no llega (pestaña oculta, reduced motion) */
+      setTimeout(() => settle(el), delay + 900);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  const watch = root => {
+    if (root.matches?.('.reveal:not(.is-visible)')) obs.observe(root);
+    root.querySelectorAll?.('.reveal:not(.is-visible)').forEach(el => obs.observe(el));
+  };
+  watch(document);
+
+  /* Elementos .reveal que se agregan después (testimonios, proyectos…) */
+  new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 1) watch(n);
+  }))).observe(document.body, { childList: true, subtree: true });
 })();
 
 /* ============================================================
@@ -1082,7 +1144,7 @@ function animateCounter(el) {
     card.querySelector('img')?.addEventListener('error', e => e.target.remove());
     // Para verlo se abre en TikTok (así cuenta la vista en la cuenta de QUBIRA)
     media.addEventListener('click', () => window.open(enlace, '_blank', 'noopener'));
-    setTimeout(() => card.classList.add('is-visible'), 60 + i * 90);
+    setTimeout(() => card.classList.add('is-visible'), 40 + Math.min(i * 55, 330));
     return card;
   }
   async function cargarTiktok() {
@@ -1157,7 +1219,7 @@ function animateCounter(el) {
         });
 
         wall.appendChild(card);
-        setTimeout(() => card.classList.add('is-visible'), 60 + i * 90);
+        setTimeout(() => card.classList.add('is-visible'), 40 + Math.min(i * 55, 330));
       });
     })
     .catch(() => { /* sin conexión — la sección queda con el mensaje vacío */ });
@@ -1202,30 +1264,43 @@ if (typedCode) writeCode();
 /* ============================================================
    BOTONES MAGNÉTICOS
    ============================================================ */
-document.querySelectorAll('.magnetic').forEach(btn => {
+/* Usa la propiedad `translate` (no `transform`) para no pisar el
+   hover/press de .btn, que viven en `transform`. */
+if (QB_FINE_POINTER && !QB_REDUCE_MOTION) document.querySelectorAll('.magnetic').forEach(btn => {
   btn.addEventListener('mousemove', (e) => {
     if (window.innerWidth < 768) return;
     const r = btn.getBoundingClientRect();
     const x = e.clientX - r.left - r.width  / 2;
     const y = e.clientY - r.top  - r.height / 2;
-    btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+    btn.style.translate = `${(x * 0.1).toFixed(1)}px ${(y * 0.1).toFixed(1)}px`;
   });
-  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  btn.addEventListener('mouseleave', () => {
+    /* Regreso con resorte suave en lugar de un salto */
+    btn.style.transition = 'transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), translate 450ms var(--ease-out)';
+    btn.style.translate = '';
+    setTimeout(() => { btn.style.transition = ''; }, 460);
+  });
 });
 
 /* ============================================================
    TILT 3D EN TARJETAS
    ============================================================ */
-document.querySelectorAll('.tilt-card').forEach(card => {
+/* Mientras el puntero está encima la tarjeta sigue al mouse casi 1:1
+   (transición corta); al salir vuelve a reposo con una curva más larga. */
+if (QB_FINE_POINTER && !QB_REDUCE_MOTION) document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.transition = 'transform 120ms linear, box-shadow 200ms ease, border-color .35s ease';
+  });
   card.addEventListener('mousemove', (e) => {
     if (window.innerWidth < 900) return;
     const r  = card.getBoundingClientRect();
-    const rx = ((e.clientY - r.top)  / r.height - 0.5) * -10;
-    const ry = ((e.clientX - r.left) / r.width  - 0.5) *  10;
-    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px)`;
-    card.style.boxShadow = `0 24px 60px rgba(0,0,0,.24), ${-ry * 0.8}px ${rx * 0.8}px 30px rgba(119,242,200,.06)`;
+    const rx = ((e.clientY - r.top)  / r.height - 0.5) * -8;
+    const ry = ((e.clientX - r.left) / r.width  - 0.5) *  8;
+    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px)`;
+    card.style.boxShadow = `0 24px 60px rgba(0,0,0,.24), ${(-ry * 0.8).toFixed(1)}px ${(rx * 0.8).toFixed(1)}px 30px rgba(119,242,200,.06)`;
   });
   card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), border-color .35s ease';
     card.style.transform  = '';
     card.style.boxShadow  = '';
   });

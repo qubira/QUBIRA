@@ -55,16 +55,16 @@
 
 /* ─── Cotizador (ventana) ──────────────────────────────────────────── */
 .mx-modal { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5,6,10,.72); backdrop-filter: blur(6px); }
-.mx-modal.abierto { display: flex; animation: mxIn .25s ease; }
+.mx-modal.abierto { display: flex; animation: mxIn .2s ease; }
 @keyframes mxIn { from { opacity: 0; } to { opacity: 1; } }
 .mx-modal, .mx-modal * { cursor: auto !important; } .mx-modal button, .mx-modal label, .mx-modal a { cursor: pointer !important; }
-.mx-caja { width: min(640px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #10121a; color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: mxSube .35s cubic-bezier(.2,.7,.2,1); }
-@keyframes mxSube { from { transform: translateY(24px); } to { transform: none; } }
+.mx-caja { width: min(640px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #10121a; color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: mxSube .3s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+@keyframes mxSube { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 .mx-caja__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .mx-caja__top b { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent, #77f2c8); }
 .mx-cerrar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #fff; font-size: 20px; }
 .mx-progreso { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 24px; }
-.mx-progreso i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent, #77f2c8), var(--accent-2, #7b61ff)); transition: width .4s ease; }
+.mx-progreso i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent, #77f2c8), var(--accent-2, #7b61ff)); transition: width .4s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 .mx-paso-c h3 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.5px; }
 .mx-paso-c > p { color: rgba(255,255,255,.6); margin: 0 0 18px; font-size: 14.5px; }
 .mx-opciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -88,7 +88,7 @@
 /* ─── Barra fija en celular ────────────────────────────────────────── */
 .mx-barra { display: none; }
 @media (max-width: 720px) {
-  .mx-barra { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 900; display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(16,18,26,.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: translateY(130%); transition: transform .35s ease; }
+  .mx-barra { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 900; display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(16,18,26,.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: translateY(130%); transition: transform .4s var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)); }
   .mx-barra.ver { transform: none; }
   .mx-barra a, .mx-barra button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 13px 10px; font: 700 14px/1 inherit; text-decoration: none; }
   .mx-barra .c { background: var(--accent, #77f2c8); color: #0a0b0f; }
@@ -104,4 +104,4 @@
   .mx-opciones { grid-template-columns: 1fr; }
   .mx-caja { padding: 22px; }
 }
-@media (prefers-reduced-motion: reduce) { .mx-modal.abierto, .mx-caja, .mx-barra { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mx-caja { animation: mxIn .2s ease; } .mx-barra { transform: none; opacity: 0; pointer-events: none; transition: opacity .2s ease; } .mx-barra.ver { opacity: 1; pointer-events: auto; } }
