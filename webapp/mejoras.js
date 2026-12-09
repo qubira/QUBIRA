@@ -71,7 +71,7 @@
   ];
   const resp = { tipo: [], funciones: [], plazo: [], presupuesto: [] };
   /* Medición del embudo: cada paso queda como un clic «Cotizador · …» en los dos contadores
-     (solo si la persona eligió una opción en el aviso de cookies). */
+     (estadística anónima: sin identificador ni datos de la persona). */
   const NOMBRES_PASO = ['1 Tipo de proyecto', '2 Funciones', '3 Plazo', '4 Presupuesto', '5 Contacto'];
   const vistos = new Set();
   function marcar(etiqueta) {
@@ -132,15 +132,19 @@
             <label>Empresa (opcional)<input type="text" id="mx-empresa" autocomplete="organization"></label>
             <label>Cuéntanos algo más (opcional)<textarea id="mx-detalle" rows="3" placeholder="Ej.: necesitamos controlar el inventario de 3 tiendas…"></textarea></label>
           </div>
-          <p class="mx-nota">No guardamos estos datos: solo se usan para armar tu mensaje de WhatsApp.</p></div>
+          <label class="mx-consent"><input type="checkbox" id="mx-acepta"> <span>Acepto que QUBIRA S.A.C. use estos datos para responder mi cotización, según la <a href="politica-privacidad.html#datos" target="_blank" rel="noopener">Política de Privacidad</a> (Ley N.° 29733). *</span></label>
+          <p class="mx-nota">Este sitio no guarda estos datos: solo arman tu mensaje, que tú envías por WhatsApp.</p></div>
         <div class="mx-nav"><button type="button" class="mx-atras">← Atrás</button><button type="button" class="mx-sig mx-enviar" disabled>Enviar por WhatsApp</button></div>`;
       const lineas = [['Proyecto', resp.tipo], ['Funciones', resp.funciones], ['Plazo', resp.plazo], ['Presupuesto', resp.presupuesto]];
       const res = cuerpo.querySelector('.mx-resumen');
       lineas.forEach(([k, v]) => { const d = document.createElement('div'); d.innerHTML = '<b></b> '; d.querySelector('b').textContent = k + ':'; d.append(v.length ? v.join(', ') : '—'); res.appendChild(d); });
       const nombre = cuerpo.querySelector('#mx-nombre'), enviar = cuerpo.querySelector('.mx-enviar');
-      nombre.addEventListener('input', () => { enviar.disabled = !nombre.value.trim(); });
+      const acepta = cuerpo.querySelector('#mx-acepta');
+      const habilitar = () => { enviar.disabled = !nombre.value.trim() || !acepta.checked; };
+      nombre.addEventListener('input', habilitar); acepta.addEventListener('change', habilitar);
       nombre.focus();
       enviar.addEventListener('click', () => {
+        if (!acepta.checked || !nombre.value.trim()) return;
         const emp = cuerpo.querySelector('#mx-empresa').value.trim(), det = cuerpo.querySelector('#mx-detalle').value.trim();
         const msg = `Hola QUBIRA 👋, quiero cotizar un proyecto.\n\n` +
           `👤 Nombre: ${nombre.value.trim()}${emp ? `\n🏢 Empresa: ${emp}` : ''}\n` +

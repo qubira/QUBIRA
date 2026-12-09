@@ -84,6 +84,9 @@
 .mx-sig:disabled { opacity: .4; cursor: not-allowed !important; }
 .mx-enviar { background: #25D366 !important; color: #052e16 !important; }
 .mx-nota { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 10px; }
+.mx-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; margin-top: 12px; cursor: pointer; color: rgba(255,255,255,.8); }
+.mx-consent input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: #7c3aed; }
+.mx-consent a { color: inherit; text-decoration: underline; }
 
 /* ─── Barra fija en celular ────────────────────────────────────────── */
 .mx-barra { display: none; }

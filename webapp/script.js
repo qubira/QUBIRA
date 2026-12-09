@@ -32,59 +32,48 @@ function qubiraSinRastreo() {
 }
 const QUBIRA_SIN_RASTREO = qubiraSinRastreo();
 
-function qubiraVisitorId() {
-  try {
-    let id = localStorage.getItem('qubira_visitor_id');
-    if (!id) {
-      id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
-      localStorage.setItem('qubira_visitor_id', id);
-    }
-    return id;
-  } catch (_) { return null; } /* localStorage puede fallar en modo privado */
-}
+/* Versión vigente de politica-privacidad.html (se registra con cada postulación) */
+const POLITICA_PRIVACIDAD_VERSION = '3.0 (2026-12-08)';
 
-/* Primer contacto (first-touch): si esta URL trae ?utm_source=... se
-   guarda en sessionStorage para toda la visita — así una campaña
-   sigue apareciendo como el canal de origen aunque el visitante
-   navegue a otras páginas del sitio sin esos parámetros en la URL,
-   igual que atribuye una sesión GA4. */
+/* Analítica anónima y sin consentimiento previo (no requiere aviso de cookies):
+   - No se guarda ningún identificador en el navegador (ni cookies, ni
+     localStorage, ni sessionStorage): cada página vista es un evento suelto.
+   - Se envía con «anonimo: true», así la API no guarda la IP.
+   - Los parámetros UTM se leen solo de la URL actual y no se guardan.
+   Lo único que puede quedar en el navegador es «qubira_no_track», y solo si
+   alguien del equipo abre el sitio con ?no_track=1 para excluirse. */
 function qubiraUtm() {
   try {
     const params = new URLSearchParams(location.search);
-    const fresh = {
-      utm_source: params.get('utm_source') || undefined,
-      utm_medium: params.get('utm_medium') || undefined,
-      utm_campaign: params.get('utm_campaign') || undefined,
-    };
-    if (fresh.utm_source || fresh.utm_medium || fresh.utm_campaign) {
-      if (!qubiraAnonimo()) sessionStorage.setItem('qubira_utm', JSON.stringify(fresh));
-      return fresh;
-    }
-    const stored = sessionStorage.getItem('qubira_utm');
-    return stored ? JSON.parse(stored) : {};
+    const utm = {};
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { const v = params.get(k); if (v) utm[k] = v; });
+    return utm;
   } catch (_) { return {}; }
 }
 
-/* Sin aceptación del aviso de cookies no se registra nada (ver cookies.js) */
-function qubiraConConsentimiento() {
-  try { return typeof window.qubiraEleccion === 'function' ? !!window.qubiraEleccion() : false; } catch (_) { return false; }
-}
-// «Solo necesarias»: se cuenta la visita sin identificador, sin UTM guardado y sin IP
-function qubiraAnonimo() {
-  try { return window.qubiraEleccion() === 'necesarias'; } catch (_) { return true; }
+/* Limpieza: borra los identificadores que versiones anteriores del sitio
+   (con aviso de cookies) pudieron dejar en este navegador. */
+(function limpiarRastrosAnteriores() {
+  try { ['qubira_cookies', 'qubira_visitor_id', 'qb_v'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { ['qubira_utm', 'qb_s', 'qb_t'].forEach(k => sessionStorage.removeItem(k)); } catch (_) {}
+})();
+
+function payloadAnalitica(event_type, extra) {
+  return {
+    event_type,
+    page: location.pathname,
+    referrer: document.referrer || null,
+    session_id: null,
+    anonimo: true,
+    ...qubiraUtm(),
+    ...extra,
+  };
 }
 
 function track(event_type, extra = {}) {
-  if (QUBIRA_SIN_RASTREO || !qubiraConConsentimiento()) return;
+  if (QUBIRA_SIN_RASTREO) return;
   try {
-    const payload = {
-      event_type,
-      page: location.pathname,
-      referrer: document.referrer || null,
-      session_id: qubiraAnonimo() ? null : qubiraVisitorId(), ...(qubiraAnonimo() ? { anonimo: true } : {}),
-      ...qubiraUtm(),
-      ...extra,
-    };
+    const payload = payloadAnalitica(event_type, extra);
     fetch(ANALYTICS_API + '/api/analytics/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -99,17 +88,10 @@ function track(event_type, extra = {}) {
    o cambiando de página (un fetch normal ahí se puede cortar a la
    mitad). Se usa solo para el evento final de tiempo en página. */
 function trackBeacon(event_type, extra = {}) {
-  if (QUBIRA_SIN_RASTREO || !qubiraConConsentimiento()) return;
+  if (QUBIRA_SIN_RASTREO) return;
   try {
     if (!navigator.sendBeacon) { track(event_type, extra); return; }
-    const payload = {
-      event_type,
-      page: location.pathname,
-      referrer: document.referrer || null,
-      session_id: qubiraAnonimo() ? null : qubiraVisitorId(), ...(qubiraAnonimo() ? { anonimo: true } : {}),
-      ...qubiraUtm(),
-      ...extra,
-    };
+    const payload = payloadAnalitica(event_type, extra);
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
     navigator.sendBeacon(ANALYTICS_API + '/api/analytics/event', blob);
   } catch (_) { /* nunca romper la página por esto */ }
@@ -117,8 +99,6 @@ function trackBeacon(event_type, extra = {}) {
 
 (function initAnalytics() {
   track('page_view');
-  // Si la persona acepta el aviso en esta visita, se registra la vista en ese momento
-  window.addEventListener('qubira-consent', () => track('page_view'), { once: true });
 
   /* Clics en cualquier botón o enlace: con su texto se ve qué elementos
      llaman la atención. Se ignoran clics repetidos en el mismo elemento
@@ -2028,6 +2008,9 @@ function initJobsBoard() {
         respuesta: form.querySelector(`[name="q_${i}"]`).value.trim(),
       }));
       fd.append('respuestas', JSON.stringify(respuestas));
+      // Consentimiento de la casilla: la API lo exige y registra la fecha y la versión de la política
+      fd.append('acepta_privacidad', form.acepta_privacidad.checked ? '1' : '');
+      fd.append('politica_version', POLITICA_PRIVACIDAD_VERSION);
       const cvFile = form.cv.files[0];
       if (cvFile) fd.append('cv', cvFile);
 
